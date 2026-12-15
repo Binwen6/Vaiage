@@ -30,13 +30,59 @@ Vaiage is an AI-powered travel planning application designed to help users creat
 - **Networking**: `http.client` (for car rental API), `requests` (for weather API)
 - **Route Optimization**: `networkx` (for TSP solving)
 
-## Usage
+## Quick start
 
-1.  **Get API Keys**: Obtain your own API keys for:
-    *   OpenAI
-    *   Google Maps Platform
-    *   RapidAPI (for Booking.com via car_rental_api.py)
-2.  **Clone the Repository**: `git clone <repository_url>`
-3.  **Install Dependencies**: `pip install -r requirements.txt`
-4.  **Configure API Keys**: You will likely need to set your API keys as environment variables or in a configuration file (details should be checked within the codebase, e.g., `.env` file usage in `agents/information_agent.py`).
-5.  **Run the Application**: `python main.py`
+Use Python 3.11 (the version targeted by CI). Run these commands from the repository root.
+
+```bash
+git clone https://github.com/Binwen6/Vaiage.git
+cd Vaiage
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+On Windows, activate with `.venv\Scripts\activate` and copy the template with `copy .env.example .env`.
+
+Edit `.env` before launching:
+
+| Variable | Purpose |
+|---|---|
+| OPENAI_API_KEY | Required for language-model agents |
+| MAPS_API_KEY | Required for Google Maps geocoding, places and directions |
+| RAPIDAPI_KEY | Optional for live rentals; otherwise mock data is used |
+| FLASK_SECRET_KEY | Set a randomly generated value for local sessions |
+
+OpenAI and Google Maps may incur charges. Enable the relevant Maps APIs and restrict credentials appropriately. Some photo URLs currently expose the Maps key to the browser; use a restricted development key and do not deploy this prototype publicly without addressing that limitation.
+
+```bash
+python main.py
+```
+
+Open http://127.0.0.1:8000 in a browser. For example, request a three-day Paris trip with a budget and interests, review suggested attractions, select preferred places and continue through itinerary planning. Recommendations and costs are estimates, not bookings.
+
+## Architecture
+
+- `main.py`: Flask web interface and session endpoints.
+- `workflows/travel_graph.py`: orchestration and state transitions.
+- `agents/`: preference collection, information retrieval, recommendation, strategy, rental communication and route optimization.
+- `services/`: maps, weather, rental and fuel-price adapters.
+- `frontend/`: browser interface.
+
+## Development and tests
+
+```bash
+python -m pytest -q tests
+```
+
+The automated suite exercises local formatting, weather response conversion, route calculations and numeric parsing without paid API calls. Live provider integration and the full browser workflow require separate manual validation with credentials.
+
+This is a research prototype, not a production-ready service. Session state is process-local, provider availability varies, and generated itineraries need independent verification.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
+
+## License
+
+Source code is available under the [MIT License](LICENSE). Third-party services and materials remain subject to their respective terms.

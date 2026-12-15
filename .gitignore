@@ -1,9 +1,13 @@
 .env
+.env.*
+!.env.example
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 flask_session/
-.gitignore
-test_*.py
+.pytest_cache/
+.coverage
+.DS_Store
+weather_cache.json
 input of strategy.txt
 result of strategy.txt

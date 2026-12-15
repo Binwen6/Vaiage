@@ -5,7 +5,7 @@ from agents.strategy_agent import StrategyAgent
 from agents.route_agent import RouteAgent
 from agents.communication_agent import CommunicationAgent
 from datetime import datetime, timedelta
-from langchain.schema import AIMessage
+from langchain_core.messages import AIMessage
 
 import traceback
 # This is a simplified state graph manager since we're not using the actual langgraph library
